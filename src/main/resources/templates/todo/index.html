@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>ToDo Checklist</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        .done { text-decoration: line-through; color: gray; }
+        .card { padding: 10px; border: 1px solid #ddd; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>ToDo Checklist</h1>
+
+<!-- CREATE FORM -->
+<form th:action="@{/ui/todo}" method="post" th:object="${newTodo}">
+    <input type="text" th:field="*{text}" placeholder="Task" required />
+
+    <input type="date" th:field="*{targetDate}" />
+
+    <select th:field="*{priority}">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+    </select>
+
+    <button type="submit">Add</button>
+</form>
+
+<hr/>
+
+<!-- LIST -->
+<div th:each="todo : ${todos}" class="card">
+
+    <div th:classappend="${todo.doneDate != null} ? 'done'">
+        <b th:text="${todo.text}"></b>
+    </div>
+
+    <div>
+        Priority: <span th:text="${todo.priority}"></span> |
+        Target: <span th:text="${todo.targetDate}"></span>
+    </div>
+
+    <div>
+        <a th:href="@{'/ui/todo/complete/' + ${todo.id}}">Complete</a>
+        |
+        <a th:href="@{'/ui/todo/delete/' + ${todo.id}}">Delete</a>
+    </div>
+
+</div>
+
+</body>
+</html>
